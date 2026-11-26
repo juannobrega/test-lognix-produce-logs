@@ -1,0 +1,13 @@
+services:
+  log-producer:
+    build: .
+    ports:
+      - "2222:2222"
+    environment:
+      LOG_LEVEL: DEBUG
+      LOG_FORMAT: json
+      LOG_FILE: /var/log/app/app.log
+      SERVICE_NAME: lognix-log-producer
+      ENVIRONMENT: development
+    volumes:
+      - ./logs:/var/log/app
